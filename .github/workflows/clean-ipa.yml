@@ -1,0 +1,65 @@
+name: Clean IPA — remove injected dylib
+run-name: "Clean · ${{ inputs.tag }}/${{ inputs.asset }}"
+
+# Downloads an IPA that is already attached to a release of this repo,
+# removes the named dylibs (file + load command), checks the result, and
+# attaches the clean copy to the same release under a NEW name.
+# The original asset is never touched.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. rave)'
+        required: true
+      asset:
+        description: 'Existing asset name (e.g. Rave.ipa)'
+        required: true
+      remove:
+        description: 'Dylib names to remove, comma separated'
+        required: true
+      out_name:
+        description: 'New asset name (e.g. Rave_IPAStrong.ipa)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      ASSET: ${{ inputs.asset }}
+      REMOVE: ${{ inputs.remove }}
+      OUT: ${{ inputs.out_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate inputs
+        run: |
+          for v in "$TAG" "$ASSET" "$OUT"; do
+            [[ "$v" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "bad name: $v"; exit 1; }
+          done
+          [[ "$OUT" == *.ipa && "$OUT" != "$ASSET" ]] || { echo "out_name must be a new .ipa name"; exit 1; }
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "$OUT"; then
+            echo "$OUT already exists on $TAG — choose another name"; exit 1
+          fi
+      - name: Download original
+        run: gh release download "$TAG" --pattern "$ASSET" --output in.ipa && ls -l in.ipa
+      - name: Remove dylibs
+        run: python3 -I tools/ipa_remove_dylib.py in.ipa "$OUT" "$REMOVE"
+      - name: Check result
+        run: |
+          python3 - <<'PY'
+          import os, zipfile
+          out = os.environ['OUT']; names = [n.strip() for n in os.environ['REMOVE'].split(',') if n.strip()]
+          z = zipfile.ZipFile(out)
+          assert z.testzip() is None, 'corrupt zip'
+          left = [n for n in z.namelist() if os.path.basename(n) in names]
+          assert not left, f'still present: {left}'
+          print('clean ok', len(z.namelist()), 'files')
+          PY
+          ls -l "$OUT"; sha256sum "$OUT"
+      - name: Attach to release
+        run: gh release upload "$TAG" "$OUT"
