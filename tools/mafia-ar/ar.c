@@ -32,7 +32,7 @@ static int strncmp_(const char *a, const char *b, int n) {
 
 static Class NSStringC, NSMutableDictC;
 static SEL s_utf8, s_str, s_repl, s_isKind, s_objFor, s_setObj, s_dict;
-static id cache;
+static id cache, exact;
 static id keys[512], vals[512];
 static int nkeys;
 
@@ -50,7 +50,10 @@ static id tr(id s) {
     if (!s || !nkeys) return s;
     if (!MSG(bool, id, SEL, Class)(s, s_isKind, NSStringC)) return s;
     const char *u = MSG(const char *, id, SEL)(s, s_utf8);
-    if (!has_cyrillic(u)) return s;
+    if (!has_cyrillic(u)) {
+        id e = exact ? M(id, id, SEL, id)(exact, s_objFor, s) : 0;
+        return e ? e : s;
+    }
     id hit = MSG(id, id, SEL, id)(cache, s_objFor, s);
     if (hit) return hit;
     id out = s;
@@ -174,6 +177,9 @@ __attribute__((constructor)) static void mafia_ar_init(void) {
         vals[i] = ns(AR_TABLE[2 * i + 1]);
         nkeys = i + 1;
     }
+    exact = objc_retain(M(id, Class, SEL)(NSMutableDictC, s_dict));
+    for (int i = 0; AR_EXACT[2 * i]; i++)
+        M(void, id, SEL, id, id)(exact, s_setObj, ns(AR_EXACT[2 * i + 1]), ns(AR_EXACT[2 * i]));
     Class lbl = objc_getClass("UILabel"), btn = objc_getClass("UIButton"), layer = objc_getClass("CATextLayer");
     Class ca = objc_getClass("NSConcreteAttributedString"), cma = objc_getClass("NSConcreteMutableAttributedString");
     Class alert = objc_getClass("UIAlertController"), act = objc_getClass("UIAlertAction"), uia = objc_getClass("UIAction");
