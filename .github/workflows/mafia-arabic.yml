@@ -1,6 +1,6 @@
 name: Mafia II — Arabic UI build
 # Builds the Arabic Mafia II IPA from the clean asset on the Mafia release
-# (patch_main.py + MafiaII-AR.dylib) and replaces MafiaII-Arabic.ipa on the "mafia" release.
+# (patch_main.py + MafiaII-AR.dylib) and uploads it to the "mafia" release under the name in OUT.
 on:
   push:
     paths: ['tools/mafia-ar/**', '.github/workflows/mafia-arabic.yml']
@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      OUT: MafiaII-Arabic.ipa
+      OUT: MafiaII-Arabic-v3.ipa
     steps:
       - uses: actions/checkout@v4
       - run: pip install capstone
