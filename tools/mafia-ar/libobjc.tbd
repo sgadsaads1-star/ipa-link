@@ -4,5 +4,5 @@ targets: [ arm64-ios, arm64e-ios ]
 install-name: '/usr/lib/libobjc.A.dylib'
 exports:
   - targets: [ arm64-ios, arm64e-ios ]
-    symbols: [ _class_getInstanceMethod, _method_setImplementation, _objc_getClass, _objc_msgSend, _objc_retain, _object_getClass, _sel_registerName ]
+    symbols: [ _class_getInstanceMethod, _method_setImplementation, _objc_getClass, _objc_msgSend, _objc_retain, _object_getClass, _sel_registerName, _class_getName ]
 ...

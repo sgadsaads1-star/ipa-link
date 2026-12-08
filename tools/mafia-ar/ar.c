@@ -19,8 +19,14 @@ extern Method class_getInstanceMethod(Class, SEL);
 extern IMP method_setImplementation(Method, IMP);
 extern void objc_msgSend(void);
 extern id objc_retain(id);
+extern const char *class_getName(Class);
+extern void *dlopen(const char *, int);
+extern void *_NSConcreteGlobalBlock[];
 
-#include "table.h"   // static const char *const AR_TABLE[] = { ru, ar, ru, ar, ..., 0 };
+#include "table.h"
+#define M(ret, ...) ((ret (*)(__VA_ARGS__))objc_msgSend)
+static int strncmp_(const char *a, const char *b, int n) {
+    for (int i = 0; i < n; i++) { if (a[i] != b[i]) return 1; if (!a[i]) return 1; } return 0; }   // static const char *const AR_TABLE[] = { ru, ar, ru, ar, ..., 0 };
 
 #define MSG(ret, ...) ((ret (*)(__VA_ARGS__))objc_msgSend)
 
@@ -73,6 +79,78 @@ static id hk_alertAct(id self, SEL c, id t, long st, id h) { return CALL(o_alert
 static id hk_action(id self, SEL c, id t, id img, id ident, id h) { return CALL(o_action, id, id, SEL, id, id, id, id)(self, c, tr(t), img, ident, h); }
 static void hk_vcTitle(id self, SEL c, id t) { CALL(o_vcTitle, void, id, SEL, id)(self, c, tr(t)); }
 
+
+// --- background download ----------------------------------------------
+// The port downloads its game data with a default URLSession, which iOS pauses
+// once the app leaves the screen. For the GameImportController's session only,
+// swap in a background configuration so nsurlsessiond keeps downloading, and
+// post a local notification when the file is done.
+static IMP o_session, o_finish;
+static int bg_count;
+static bool notif_ready;
+
+static bool is_import_controller(id obj) {
+    if (!obj) return false;
+    const char *n = class_getName(object_getClass(obj));
+    for (const char *p = n; p && *p; p++)
+        if (!strncmp_(p, "GameImportController", 20)) return true;
+    return false;
+}
+
+struct blk_desc { unsigned long reserved, size; };
+struct blk { void *isa; int flags, reserved; void *invoke; struct blk_desc *desc; };
+static void auth_done(void *b, bool granted, id err) { (void)b; (void)granted; (void)err; }
+static struct blk_desc auth_desc = { 0, sizeof(struct blk) };
+static struct blk auth_block = { _NSConcreteGlobalBlock, 1 << 28, 0, (void *)auth_done, &auth_desc };
+
+static id notif_center(void) {
+    if (!notif_ready) {
+        dlopen("/System/Library/Frameworks/UserNotifications.framework/UserNotifications", 2);
+        notif_ready = true;
+    }
+    Class c = objc_getClass("UNUserNotificationCenter");
+    return c ? M(id, Class, SEL)(c, sel_registerName("currentNotificationCenter")) : 0;
+}
+
+static void notify(const char *title, const char *body) {
+    id center = notif_center();
+    Class C = objc_getClass("UNMutableNotificationContent"), R = objc_getClass("UNNotificationRequest"),
+          S = objc_getClass("UNNotificationSound");
+    if (!center || !C || !R) return;
+    id content = M(id, Class, SEL)(C, sel_registerName("new"));
+    M(void, id, SEL, id)(content, sel_registerName("setTitle:"), ns(title));
+    M(void, id, SEL, id)(content, sel_registerName("setBody:"), ns(body));
+    if (S) M(void, id, SEL, id)(content, sel_registerName("setSound:"), M(id, Class, SEL)(S, sel_registerName("defaultSound")));
+    id req = M(id, Class, SEL, id, id, id)(R, sel_registerName("requestWithIdentifier:content:trigger:"),
+                                          ns("mafia2.gamedata.done"), content, 0);
+    M(void, id, SEL, id, id)(center, sel_registerName("addNotificationRequest:withCompletionHandler:"), req, 0);
+}
+
+static id hk_session(id self, SEL c, id config, id delegate, id queue) {
+    Class CFG = objc_getClass("NSURLSessionConfiguration");
+    if (CFG && is_import_controller(delegate)) {
+        char ident[64] = "com.dedsec.mafia2.gamedata";
+        if (bg_count++) { int n = bg_count, i = 26; ident[i++] = '.'; char t[8]; int k = 0;
+            while (n && k < 7) { t[k++] = '0' + n % 10; n /= 10; } while (k) ident[i++] = t[--k]; ident[i] = 0; }
+        id bg = M(id, Class, SEL, id)(CFG, sel_registerName("backgroundSessionConfigurationWithIdentifier:"), ns(ident));
+        if (bg) {
+            M(void, id, SEL, bool)(bg, sel_registerName("setSessionSendsLaunchEvents:"), true);
+            M(void, id, SEL, bool)(bg, sel_registerName("setDiscretionary:"), false);
+            M(void, id, SEL, bool)(bg, sel_registerName("setAllowsCellularAccess:"), true);
+            config = bg;
+        }
+        id center = notif_center();
+        if (center) M(void, id, SEL, unsigned long, void *)(center,
+            sel_registerName("requestAuthorizationWithOptions:completionHandler:"), 6, &auth_block);
+    }
+    return CALL(o_session, id, id, SEL, id, id, id)(self, c, config, delegate, queue);
+}
+
+static void hk_finish(id self, SEL c, id session, id task, id url) {
+    CALL(o_finish, void, id, SEL, id, id, id)(self, c, session, task, url);
+    notify("Mafia II", "اكتمل تحميل بيانات اللعبة ✅ افتح اللعبة حتى يكمل فك الضغط");
+}
+
 static void hook(Class cls, const char *sel, IMP repl, IMP *orig) {
     if (!cls) return;
     Method m = class_getInstanceMethod(cls, sel_registerName(sel));
@@ -90,7 +168,6 @@ __attribute__((constructor)) static void mafia_ar_init(void) {
     s_objFor = sel_registerName("objectForKey:");
     s_setObj = sel_registerName("setObject:forKey:");
     s_dict = sel_registerName("dictionary");
-#define M(ret, ...) ((ret (*)(__VA_ARGS__))objc_msgSend)
     cache = objc_retain(M(id, Class, SEL)(NSMutableDictC, s_dict));
     for (int i = 0; AR_TABLE[2 * i] && i < 512; i++) {
         keys[i] = ns(AR_TABLE[2 * i]);
@@ -112,4 +189,9 @@ __attribute__((constructor)) static void mafia_ar_init(void) {
     if (act) hook(object_getClass((id)act), "actionWithTitle:style:handler:", (IMP)hk_alertAct, &o_alertAct);
     if (uia) hook(object_getClass((id)uia), "actionWithTitle:image:identifier:handler:", (IMP)hk_action, &o_action);
     hook(vc, "setTitle:", (IMP)hk_vcTitle, &o_vcTitle);
+    Class sess = objc_getClass("NSURLSession");
+    if (sess) hook(object_getClass((id)sess), "sessionWithConfiguration:delegate:delegateQueue:", (IMP)hk_session, &o_session);
+    Class gic = objc_getClass("_TtC7MafiaII20GameImportController");
+    if (!gic) gic = objc_getClass("MafiaII.GameImportController");
+    hook(gic, "URLSession:downloadTask:didFinishDownloadingToURL:", (IMP)hk_finish, &o_finish);
 }
