@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      OUT: MafiaII-Arabic-v3.ipa
+      OUT: MafiaII-Arabic-v4.ipa
     steps:
       - uses: actions/checkout@v4
       - run: pip install capstone

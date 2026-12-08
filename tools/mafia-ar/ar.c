@@ -84,13 +84,16 @@ static void hk_vcTitle(id self, SEL c, id t) { CALL(o_vcTitle, void, id, SEL, id
 
 
 // --- background download ----------------------------------------------
-// The port downloads its game data with a default URLSession, which iOS pauses
-// once the app leaves the screen. For the GameImportController's session only,
-// swap in a background configuration so nsurlsessiond keeps downloading, and
-// post a local notification when the file is done.
-static IMP o_session, o_finish;
-static int bg_count;
-static bool notif_ready;
+// While the app is on screen the port's own (fast) default URLSession downloads.
+// When the app leaves the screen the running task is cancelled with resume data
+// and continued in a background URLSession (nsurlsessiond keeps it going); when
+// the app comes back it moves back the same way. The cancels we cause are hidden
+// from the port so it does not show an error. A notification says when it is done.
+static IMP o_session, o_finish, o_write, o_complete, o_cancelDl, o_invalidate;
+static id g_ctrl, g_queue, g_fg, g_bg, g_task;
+static id g_moved[8]; static int g_moved_n;
+static bool g_internal, notif_ready;
+static unsigned long g_bgid;
 
 static bool is_import_controller(id obj) {
     if (!obj) return false;
@@ -102,9 +105,11 @@ static bool is_import_controller(id obj) {
 
 struct blk_desc { unsigned long reserved, size; };
 struct blk { void *isa; int flags, reserved; void *invoke; struct blk_desc *desc; };
+static struct blk_desc g_desc = { 0, sizeof(struct blk) };
+#define GLOBAL_BLOCK(name, fn) static struct blk name = { _NSConcreteGlobalBlock, 1 << 28, 0, (void *)fn, &g_desc }
+
 static void auth_done(void *b, bool granted, id err) { (void)b; (void)granted; (void)err; }
-static struct blk_desc auth_desc = { 0, sizeof(struct blk) };
-static struct blk auth_block = { _NSConcreteGlobalBlock, 1 << 28, 0, (void *)auth_done, &auth_desc };
+GLOBAL_BLOCK(auth_block, auth_done);
 
 static id notif_center(void) {
     if (!notif_ready) {
@@ -129,29 +134,123 @@ static void notify(const char *title, const char *body) {
     M(void, id, SEL, id, id)(center, sel_registerName("addNotificationRequest:withCompletionHandler:"), req, 0);
 }
 
+static id app(void) {
+    Class A = objc_getClass("UIApplication");
+    return A ? M(id, Class, SEL)(A, sel_registerName("sharedApplication")) : 0;
+}
+
+static void remember_moved(id t) { g_moved[g_moved_n++ & 7] = objc_retain(t); }
+static bool was_moved(id t) { for (int i = 0; i < 8; i++) if (g_moved[i] == t) return true; return false; }
+
+static id bg_session(void) {
+    if (g_bg) return g_bg;
+    Class CFG = objc_getClass("NSURLSessionConfiguration"), S = objc_getClass("NSURLSession");
+    if (!CFG || !S || !g_ctrl) return 0;
+    id cfg = M(id, Class, SEL, id)(CFG, sel_registerName("backgroundSessionConfigurationWithIdentifier:"),
+                                   ns("com.dedsec.mafia2.gamedata"));
+    if (!cfg) return 0;
+    M(void, id, SEL, bool)(cfg, sel_registerName("setSessionSendsLaunchEvents:"), true);
+    M(void, id, SEL, bool)(cfg, sel_registerName("setDiscretionary:"), false);
+    M(void, id, SEL, bool)(cfg, sel_registerName("setAllowsCellularAccess:"), true);
+    g_internal = true;
+    g_bg = objc_retain(M(id, Class, SEL, id, id, id)(S, sel_registerName("sessionWithConfiguration:delegate:delegateQueue:"),
+                                                     cfg, g_ctrl, g_queue));
+    g_internal = false;
+    return g_bg;
+}
+
+// Continue the cancelled transfer in `session` (resume data if the server gave any).
+static void continue_in(id session, id data, id old) {
+    if (!session) return;
+    id t = 0;
+    if (data) t = M(id, id, SEL, id)(session, sel_registerName("downloadTaskWithResumeData:"), data);
+    if (!t && old) {
+        id req = M(id, id, SEL)(old, sel_registerName("originalRequest"));
+        if (req) t = M(id, id, SEL, id)(session, sel_registerName("downloadTaskWithRequest:"), req);
+    }
+    if (t) { g_task = objc_retain(t); M(void, id, SEL)(t, sel_registerName("resume")); }
+}
+
+static id g_leaving;  // task being moved
+static void to_bg_done(void *b, id data) {
+    (void)b; continue_in(bg_session(), data, g_leaving);
+    id a = app(); if (a && g_bgid) M(void, id, SEL, unsigned long)(a, sel_registerName("endBackgroundTask:"), g_bgid);
+    g_bgid = 0;
+}
+static void to_fg_done(void *b, id data) { (void)b; continue_in(g_fg, data, g_leaving); }
+GLOBAL_BLOCK(to_bg_block, to_bg_done);
+GLOBAL_BLOCK(to_fg_block, to_fg_done);
+
+static bool running(id t) { return t && M(long, id, SEL)(t, sel_registerName("state")) == 0; }
+
+static bool g_in_bg;   // g_task belongs to g_bg
+static void on_background(void *b, id note) {
+    (void)b; (void)note;
+    if (!running(g_task) || g_in_bg || !g_ctrl) return;
+    id a = app();
+    if (a) g_bgid = M(unsigned long, id, SEL, id)(a, sel_registerName("beginBackgroundTaskWithExpirationHandler:"), 0);
+    g_leaving = g_task; remember_moved(g_task); g_in_bg = true;
+    M(void, id, SEL, void *)(g_task, sel_registerName("cancelByProducingResumeData:"), &to_bg_block);
+}
+static void on_foreground(void *b, id note) {
+    (void)b; (void)note;
+    if (!running(g_task) || !g_in_bg || !g_fg) return;
+    g_leaving = g_task; remember_moved(g_task); g_in_bg = false;
+    M(void, id, SEL, void *)(g_task, sel_registerName("cancelByProducingResumeData:"), &to_fg_block);
+}
+GLOBAL_BLOCK(bg_obs, on_background);
+GLOBAL_BLOCK(fg_obs, on_foreground);
+
+static void observe_app(void) {
+    static bool done; if (done) return; done = true;
+    Class NC = objc_getClass("NSNotificationCenter");
+    if (!NC) return;
+    id c = M(id, Class, SEL)(NC, sel_registerName("defaultCenter"));
+    SEL add = sel_registerName("addObserverForName:object:queue:usingBlock:");
+    M(id, id, SEL, id, id, id, void *)(c, add, ns("UIApplicationDidEnterBackgroundNotification"), 0, 0, &bg_obs);
+    M(id, id, SEL, id, id, id, void *)(c, add, ns("UIApplicationWillEnterForegroundNotification"), 0, 0, &fg_obs);
+}
+
 static id hk_session(id self, SEL c, id config, id delegate, id queue) {
-    Class CFG = objc_getClass("NSURLSessionConfiguration");
-    if (CFG && is_import_controller(delegate)) {
-        char ident[64] = "com.dedsec.mafia2.gamedata";
-        if (bg_count++) { int n = bg_count, i = 26; ident[i++] = '.'; char t[8]; int k = 0;
-            while (n && k < 7) { t[k++] = '0' + n % 10; n /= 10; } while (k) ident[i++] = t[--k]; ident[i] = 0; }
-        id bg = M(id, Class, SEL, id)(CFG, sel_registerName("backgroundSessionConfigurationWithIdentifier:"), ns(ident));
-        if (bg) {
-            M(void, id, SEL, bool)(bg, sel_registerName("setSessionSendsLaunchEvents:"), true);
-            M(void, id, SEL, bool)(bg, sel_registerName("setDiscretionary:"), false);
-            M(void, id, SEL, bool)(bg, sel_registerName("setAllowsCellularAccess:"), true);
-            config = bg;
-        }
+    id s = CALL(o_session, id, id, SEL, id, id, id)(self, c, config, delegate, queue);
+    if (!g_internal && is_import_controller(delegate)) {
+        g_ctrl = delegate; g_queue = queue ? objc_retain(queue) : 0; g_fg = objc_retain(s);
+        g_task = 0; g_in_bg = false;
+        observe_app();
         id center = notif_center();
         if (center) M(void, id, SEL, unsigned long, void *)(center,
             sel_registerName("requestAuthorizationWithOptions:completionHandler:"), 6, &auth_block);
     }
-    return CALL(o_session, id, id, SEL, id, id, id)(self, c, config, delegate, queue);
+    return s;
+}
+
+static void hk_write(id self, SEL c, id session, id task, long long a, long long b2, long long t) {
+    if (!g_task || g_task != task) { if (!was_moved(task)) g_task = objc_retain(task); }
+    g_in_bg = (session == g_bg && g_bg);
+    CALL(o_write, void, id, SEL, id, id, long long, long long, long long)(self, c, session, task, a, b2, t);
+}
+
+static void hk_complete(id self, SEL c, id session, id task, id error) {
+    if (error && was_moved(task)) return;   // our own move between sessions
+    CALL(o_complete, void, id, SEL, id, id, id)(self, c, session, task, error);
 }
 
 static void hk_finish(id self, SEL c, id session, id task, id url) {
     CALL(o_finish, void, id, SEL, id, id, id)(self, c, session, task, url);
+    g_task = 0;
     notify("Mafia II", "اكتمل تحميل بيانات اللعبة ✅ افتح اللعبة حتى يكمل فك الضغط");
+}
+
+static void hk_cancelDl(id self, SEL c) {
+    if (g_task && g_in_bg) M(void, id, SEL)(g_task, sel_registerName("cancel"));
+    g_task = 0; g_in_bg = false;
+    CALL(o_cancelDl, void, id, SEL)(self, c);
+}
+
+static void hk_invalidate(id self, SEL c) {
+    if (self == g_fg) g_fg = 0;
+    if (self == g_bg) g_bg = 0;
+    CALL(o_invalidate, void, id, SEL)(self, c);
 }
 
 static void hook(Class cls, const char *sel, IMP repl, IMP *orig) {
@@ -196,8 +295,14 @@ __attribute__((constructor)) static void mafia_ar_init(void) {
     if (uia) hook(object_getClass((id)uia), "actionWithTitle:image:identifier:handler:", (IMP)hk_action, &o_action);
     hook(vc, "setTitle:", (IMP)hk_vcTitle, &o_vcTitle);
     Class sess = objc_getClass("NSURLSession");
-    if (sess) hook(object_getClass((id)sess), "sessionWithConfiguration:delegate:delegateQueue:", (IMP)hk_session, &o_session);
+    if (sess) {
+        hook(object_getClass((id)sess), "sessionWithConfiguration:delegate:delegateQueue:", (IMP)hk_session, &o_session);
+        hook(sess, "invalidateAndCancel", (IMP)hk_invalidate, &o_invalidate);
+    }
     Class gic = objc_getClass("_TtC7MafiaII20GameImportController");
     if (!gic) gic = objc_getClass("MafiaII.GameImportController");
     hook(gic, "URLSession:downloadTask:didFinishDownloadingToURL:", (IMP)hk_finish, &o_finish);
+    hook(gic, "URLSession:downloadTask:didWriteData:totalBytesWritten:totalBytesExpectedToWrite:", (IMP)hk_write, &o_write);
+    hook(gic, "URLSession:task:didCompleteWithError:", (IMP)hk_complete, &o_complete);
+    hook(gic, "cancelDownload", (IMP)hk_cancelDl, &o_cancelDl);
 }
