@@ -24,7 +24,7 @@ jobs:
       - name: Patch
         run: |
           mkdir w && cd w && unzip -q ../in.ipa
-          python3 -I ../tools/mafia-ar/patch_main.py Payload/MafiaII.app/MafiaII
+          python3 ../tools/mafia-ar/patch_main.py Payload/MafiaII.app/MafiaII
           mkdir -p Payload/MafiaII.app/Frameworks
           cp ../tools/mafia-ar/MafiaII-AR.dylib Payload/MafiaII.app/Frameworks/
           zip -qr -X "../$OUT" Payload
