@@ -253,6 +253,42 @@ static void hk_invalidate(id self, SEL c) {
     CALL(o_invalidate, void, id, SEL)(self, c);
 }
 
+
+// --- IPA Strong launcher background ------------------------------------
+// An image (launcher-bg.jpg in the app bundle) laid over the menu video / drawn
+// city, under the launcher's own left-side shade and menu.
+static IMP o_launchLoad;
+static void hk_launchLoad(id self, SEL c) {
+    CALL(o_launchLoad, void, id, SEL)(self, c);
+    Class B = objc_getClass("NSBundle"), I = objc_getClass("UIImage"), IV = objc_getClass("UIImageView");
+    if (!B || !I || !IV) return;
+    id bundle = M(id, Class, SEL)(B, sel_registerName("mainBundle"));
+    id path = M(id, id, SEL, id, id)(bundle, sel_registerName("pathForResource:ofType:"), ns("launcher-bg"), ns("jpg"));
+    if (!path) return;
+    id img = M(id, Class, SEL, id)(I, sel_registerName("imageWithContentsOfFile:"), path);
+    if (!img) return;
+    id view = M(id, id, SEL)(self, sel_registerName("view"));
+    id iv = M(id, id, SEL, id)(M(id, Class, SEL)(IV, sel_registerName("alloc")), sel_registerName("initWithImage:"), img);
+    struct { double x, y, w, h; } b = M(__typeof__(b), id, SEL)(view, sel_registerName("bounds"));
+    M(void, id, SEL, __typeof__(b))(iv, sel_registerName("setFrame:"), b);
+    M(void, id, SEL, unsigned long)(iv, sel_registerName("setAutoresizingMask:"), 18);   // flexible width + height
+    M(void, id, SEL, long)(iv, sel_registerName("setContentMode:"), 2);                  // aspect fill
+    M(void, id, SEL, bool)(iv, sel_registerName("setClipsToBounds:"), true);
+    M(void, id, SEL, bool)(iv, sel_registerName("setUserInteractionEnabled:"), false);
+    // above the topmost background view (menu video or city), below the shade and menu
+    id subs = M(id, id, SEL)(view, sel_registerName("subviews"));
+    unsigned long n = M(unsigned long, id, SEL)(subs, sel_registerName("count"));
+    id anchor = 0;
+    for (unsigned long i = 0; i < n; i++) {
+        id v = M(id, id, SEL, unsigned long)(subs, sel_registerName("objectAtIndex:"), i);
+        const char *cn = class_getName(object_getClass(v));
+        for (const char *p = cn; *p; p++)
+            if (!strncmp_(p, "MenuVideoView", 13) || !strncmp_(p, "LauncherCity", 12)) { anchor = v; break; }
+    }
+    if (anchor) M(void, id, SEL, id, id)(view, sel_registerName("insertSubview:aboveSubview:"), iv, anchor);
+    else M(void, id, SEL, id, long)(view, sel_registerName("insertSubview:atIndex:"), iv, 0);
+}
+
 static void hook(Class cls, const char *sel, IMP repl, IMP *orig) {
     if (!cls) return;
     Method m = class_getInstanceMethod(cls, sel_registerName(sel));
@@ -299,6 +335,9 @@ __attribute__((constructor)) static void mafia_ar_init(void) {
         hook(object_getClass((id)sess), "sessionWithConfiguration:delegate:delegateQueue:", (IMP)hk_session, &o_session);
         hook(sess, "invalidateAndCancel", (IMP)hk_invalidate, &o_invalidate);
     }
+    Class lc = objc_getClass("_TtC7MafiaII18LauncherController");
+    if (!lc) lc = objc_getClass("MafiaII.LauncherController");
+    hook(lc, "viewDidLoad", (IMP)hk_launchLoad, &o_launchLoad);
     Class gic = objc_getClass("_TtC7MafiaII20GameImportController");
     if (!gic) gic = objc_getClass("MafiaII.GameImportController");
     hook(gic, "URLSession:downloadTask:didFinishDownloadingToURL:", (IMP)hk_finish, &o_finish);
