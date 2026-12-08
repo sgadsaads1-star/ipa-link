@@ -1,0 +1,41 @@
+name: GTA IV (Theft4) — Arabic UI build
+# Takes the official unsigned Theft4 IPA, adds Theft4-AR.dylib, and uploads it to the "gta4" release.
+on:
+  push:
+    paths: ['tools/gta4-ar/**', '.github/workflows/gta4-arabic.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC_URL: https://github.com/KoreanSeats1/Theft4/releases/download/v0.3.2/Theft4-0.3.2-144-ios-arm64.ipa
+      SRC_SHA: 8f7d3a2865a10f34af0cdd736ee66677ac2614207651d60267d61a47cced9f57
+      OUT: Theft4-0.3.2-Arabic.ipa
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official IPA
+        run: |
+          curl -sSLf -o in.ipa "$SRC_URL"
+          echo "$SRC_SHA  in.ipa" | sha256sum -c
+      - name: Patch
+        run: |
+          mkdir w && cd w && unzip -q ../in.ipa
+          A=Payload/Theft4.app
+          python3 ../tools/gta4-ar/inject.py $A/Theft4 @executable_path/Frameworks/Theft4-AR.dylib
+          mkdir -p $A/Frameworks $A/ar-source
+          cp ../tools/gta4-ar/src/Theft4-AR.dylib $A/Frameworks/
+          cp ../tools/gta4-ar/src/ar.c ../tools/gta4-ar/tr.tsv $A/ar-source/
+          zip -qr -X "../$OUT" Payload
+          cd .. && python3 -c "import zipfile;z=zipfile.ZipFile('$OUT');assert z.testzip() is None;assert 'Payload/Theft4.app/Frameworks/Theft4-AR.dylib' in z.namelist();print('ok')"
+          ls -l "$OUT"; sha256sum "$OUT"
+      - name: Upload to the gta4 release
+        run: |
+          gh release view gta4 >/dev/null 2>&1 || gh release create gta4 --title "GTA IV (Theft4) عربي" \
+            --notes "واجهة Theft4 معرّبة • التعريب: IPA Strong. المصدر الأصلي: KoreanSeats1/Theft4 (GPL-3.0). يحتاج نسختك الأصلية من GTA IV للـ Xbox 360 مع التحديث TU8."
+          gh release upload gta4 "$OUT" --clobber

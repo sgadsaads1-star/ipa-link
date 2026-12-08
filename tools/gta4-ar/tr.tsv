@@ -1,0 +1,300 @@
+# English (exactly as in the source, \n = newline, printf specifiers = wildcards)	Arabic
+# ---------- launcher header ----------
+T H E F T 4   /   LIBERTY CITY	T H E F T 4   /   ليبرتي سيتي
+AFTER HOURS   /   v%@ (%@)	بعد منتصف الليل   /   v%@ (%@)  •  التعريب: IPA Strong
+CONTINUE INTO LIBERTY CITY	أكمل في ليبرتي سيتي
+One more night\nin Liberty City.	ليلة أخرى\nفي ليبرتي سيتي.
+Cross the river. Take the long way home.\nYour next story starts on these streets.	اعبر النهر. خذ الطريق الطويل إلى البيت.\nقصتك القادمة تبدأ في هذه الشوارع.
+ENTER LIBERTY CITY	ادخل ليبرتي سيتي
+Continue or begin a new story inside the game. Your saves stay with this app.	أكمل أو ابدأ قصة جديدة داخل اللعبة. حفظاتك تبقى داخل هذا التطبيق.
+Native ARM64 game code. Your game files. Your city.	كود لعبة أصلي ARM64. ملفات لعبتك. مدينتك.\nالتعريب: IPA Strong
+D-PAD  NAVIGATE     A  SELECT	D-PAD  تنقّل     A  اختيار
+Core ready	النواة جاهزة
+LIBERTY CITY, AFTER DARK\nDRAG TO ORBIT · PINCH TO ZOOM	ليبرتي سيتي بعد حلول الظلام\nاسحب للدوران · اقرص للتكبير
+IMAGE AND WORLD QUALITY	جودة الصورة والعالم
+HUD AND INPUT	الواجهة والتحكم
+GAME FILES AND RUNTIME	ملفات اللعبة والتشغيل
+MAKE THE CITY YOUR OWN	اجعل المدينة مدينتك
+Liberty City awaits.	ليبرتي سيتي بانتظارك.
+THEFT4  /  LIBERTY CITY	THEFT4  /  ليبرتي سيتي
+Waiting for runtime information…	بانتظار معلومات التشغيل…
+Make Liberty City your own.	اجعل ليبرتي سيتي مدينتك.
+# ---------- graphics ----------
+Optimized	محسّن
+Opt.	محسّن
+Original	أصلي
+Enhanced	محسَّن+
+Ultra	فائق
+Lower	أقل
+Highest	الأعلى
+Full	كامل
+Off	إيقاف
+Native	أصلي
+Sharpening strength	قوة الحدّة
+Zero disables sharpening. Changes apply on the next game launch.	الصفر يوقف الحدّة. التغييرات تُطبّق عند تشغيل اللعبة القادم.
+OFF · 0%	إيقاف · 0%
+%ld%% · NEXT GAME LAUNCH	%ld%% · عند التشغيل القادم
+%ld percent	%ld بالمئة
+Render resolution	دقة الرسم
+The internal scene resolution. Applies at the next game launch.	الدقة الداخلية للمشهد. تُطبّق عند تشغيل اللعبة القادم.
+INTERNAL RESOLUTION	الدقة الداخلية
+By default, choices use centered 16:9. The Native Aspect Ratio mod expands the scene to your screen shape. Native uses physical pixels and disables FSR.	افتراضياً الخيارات تستخدم 16:9 في المنتصف. مود نسبة العرض الأصلية يوسّع المشهد حسب شكل شاشتك. خيار «أصلي» يستخدم بكسلات الشاشة الحقيقية ويوقف FSR.
+FSR UPSCALING	تكبير FSR
+This device uses a fixed 1080p output budget. Lower internal resolutions use FSR 1; changes apply on the next game launch.	هذا الجهاز يستخدم إخراج ثابت بدقة 1080p. الدقات الداخلية الأقل تستخدم FSR 1؛ التغييرات تُطبّق عند تشغيل اللعبة القادم.
+Independent of internal resolution. Off bypasses FSR 1 while keeping the selected scene resolution.	مستقل عن الدقة الداخلية. الإيقاف يتجاوز FSR 1 مع الإبقاء على دقة المشهد المختارة.
+FRAME SPEED	سرعة الإطارات
+RESTORE PREVIOUS SETTINGS	استرجاع الإعدادات السابقة
+Frame Speed keeps your resolution and uses original shadows, earlier resident mesh LOD and shorter draw distance, with edge filters, depth of field and motion blur off. Your selection is kept after reopening.	وضع سرعة الإطارات يحافظ على دقتك ويستخدم الظلال الأصلية وتبسيط المجسّمات أبكر ومسافة رسم أقصر، مع إيقاف تنعيم الحواف وعمق المجال وضبابية الحركة. اختيارك يبقى بعد إعادة الفتح.
+AUTO OPTIMIZE	تحسين تلقائي
+Auto Optimize for this device	تحسين تلقائي لهذا الجهاز
+ORIGINAL · XBOX 360	أصلي · XBOX 360
+Original Xbox 360 settings	إعدادات Xbox 360 الأصلية
+Auto Optimize selects a starting profile for this device. Original restores 720p, original shadow/distance/detail/reflections, and the title's blur. You can adjust each setting afterward.	التحسين التلقائي يختار إعدادات بداية مناسبة لجهازك. «أصلي» يرجّع 720p والظلال والمسافة والتفاصيل والانعكاسات الأصلية وضبابية اللعبة. تكدر تعدّل كل إعداد بعدين.
+Dynamic shadows	الظلال الديناميكية
+Optimized is pending validation of distant shadow cache reuse.	خيار «محسّن» بانتظار التحقق من إعادة استخدام ذاكرة الظلال البعيدة.
+Draw distance	مسافة الرسم
+Optimized reduces world distance and distant local illumination.	«محسّن» يقلل مسافة العالم والإضاءة المحلية البعيدة.
+Model detail	تفاصيل المجسّمات
+Lower selects simpler resident meshes sooner without changing draw distance.	«أقل» يختار مجسّمات أبسط بوقت أبكر بدون تغيير مسافة الرسم.
+Reflection resolution	دقة الانعكاسات
+Set the renderer's native reflection target preset.	اضبط دقة الانعكاسات في محرك الرسم.
+Anti-aliasing	تنعيم الحواف
+Select the native renderer's edge smoothing mode.	اختر وضع تنعيم الحواف في محرك الرسم.
+DYNAMIC SHADOWS	الظلال الديناميكية
+Optimized is locked until distant shadow cache reuse is verified. Original: 256 / 2048². Enhanced: 512 / 4096². Ultra: 1024 / up to 8192².	«محسّن» مقفول لحين التحقق من ذاكرة الظلال البعيدة. أصلي: 256 / 2048². محسَّن+: 512 / 4096². فائق: 1024 / لحد 8192².
+DRAW DISTANCE	مسافة الرسم
+MODEL DETAIL	تفاصيل المجسّمات
+Lower selects simpler resident meshes sooner; Highest prefers the best resident mesh. Neither forces missing models to load. Lower may reduce geometry cost, but CPU gains depend on submesh and draw-call counts.	«أقل» يختار مجسّمات أبسط أبكر؛ «الأعلى» يفضّل أفضل مجسّم محمّل. ولا واحد منهم يجبر تحميل مجسّمات ناقصة. «أقل» ممكن يقلل حمل الهندسة، بس فائدة المعالج تعتمد على عدد أوامر الرسم.
+REFLECTION QUALITY	جودة الانعكاسات
+Mirror and water targets / environment cubemap. Full is capped at 1440p in this build.	انعكاسات المرايا والماء / خريطة البيئة. «كامل» محدود بـ 1440p بهذا الإصدار.
+ANTI-ALIASING	تنعيم الحواف
+Edge smoothing after scene rendering; this does not change internal resolution.	تنعيم الحواف بعد رسم المشهد؛ ما يغيّر الدقة الداخلية.
+TEXTURE FILTERING · 4×	فلترة الخامات · 4×
+Cleaner roads and surfaces at an angle.	شوارع وأسطح أوضح من الزوايا المائلة.
+MOTION BLUR	ضبابية الحركة
+Original movement blur. Disable for a sharper image in motion.	ضبابية الحركة الأصلية. أوقفها لصورة أوضح أثناء الحركة.
+DEPTH OF FIELD	عمق المجال
+Distance-based focus blur. Off by default on iPhone Air; this may sharpen city views, but performance gains need testing.	ضبابية تركيز حسب المسافة. موقوفة افتراضياً على iPhone Air؛ ممكن توضّح مناظر المدينة، بس فائدة الأداء تحتاج تجربة.
+Graphics changes apply on the next game launch. Extended distance and Ultra shadows can reduce frame rate in dense areas.	تغييرات الرسوميات تُطبّق عند تشغيل اللعبة القادم. المسافة الممتدة والظلال الفائقة ممكن تقلل الفريمات بالمناطق المزدحمة.
+Adjust fine-detail contrast from 0–100%. Zero keeps the original image. Higher values add GPU work and can emphasize texture noise. Applies on the next game launch.	اضبط تباين التفاصيل الدقيقة من 0 إلى 100%. الصفر يبقي الصورة الأصلية. القيم الأعلى تزيد شغل كرت الشاشة وممكن تبيّن تشويش الخامات. تُطبّق عند تشغيل اللعبة القادم.
+1080p ENHANCED OUTPUT	إخراج محسّن 1080p
+FSR 1 upscale plus sharpening.	تكبير FSR 1 مع حدّة.
+EXPERIMENTAL FSR BOOST	تعزيز FSR تجريبي
+Native-pixel 16:9 output while retaining the 720p scene.	إخراج 16:9 ببكسلات أصلية مع الإبقاء على مشهد 720p.
+Optimized: 0.70× world distance. Reduces how far away world objects are drawn and keeps the game's existing LOD transitions.	محسّن: مسافة العالم 0.70×. يقلل مدى رسم الأجسام البعيدة ويحافظ على انتقالات التفاصيل الأصلية.
+0.70× world distance	مسافة العالم 0.70×
+Optimized: 0.70× world distance and culls far local light volumes. Distant scenery and some night lighting may change.	محسّن: مسافة العالم 0.70× ويحذف الإضاءات البعيدة. المناظر البعيدة وبعض إضاءة الليل ممكن تتغير.
+0.70× world distance · far local lights reduced	مسافة العالم 0.70× · إضاءات بعيدة أقل
+128 base · 1024 × 1024 cache · 0.75× range	128 أساس · ذاكرة 1024 × 1024 · مدى 0.75×
+256 base · 2048 × 2048 cache · 1× range	256 أساس · ذاكرة 2048 × 2048 · مدى 1×
+512 base · 4096 × 4096 cache · 1× range	512 أساس · ذاكرة 4096 × 4096 · مدى 1×
+1024 base · up to 8192 × 8192 cache · 1.5× range	1024 أساس · ذاكرة لحد 8192 × 8192 · مدى 1.5×
+1× world distance · 13,000 drawable references	مسافة العالم 1× · 13,000 عنصر مرسوم
+2× world distance · 17,000 drawable references	مسافة العالم 2× · 17,000 عنصر مرسوم
+3× world distance · 20,000 drawable references	مسافة العالم 3× · 20,000 عنصر مرسوم
+320 × 180 mirror/water · 256² environment	مرايا/ماء 320 × 180 · بيئة 256²
+1920 × 1080 mirror/water · 1024² environment	مرايا/ماء 1920 × 1080 · بيئة 1024²
+2560 × 1440 mirror/water · 2048² environment	مرايا/ماء 2560 × 1440 · بيئة 2048²
+Earlier transition to simpler resident meshes · 1.75× selector input	انتقال أبكر لمجسّمات أبسط · 1.75×
+Highest resident mesh at any distance	أعلى مجسّم بأي مسافة
+Title-controlled model LOD	تفاصيل المجسّمات حسب اللعبة الأصلية
+No edge filter	بدون تنعيم حواف
+FXAA · single lightweight pass	FXAA · مرحلة وحدة خفيفة
+SMAA 1× · high preset	SMAA 1× · إعداد عالي
+OPTIMIZED SHADOWS	ظلال محسّنة
+ORIGINAL SHADOWS	ظلال أصلية
+ENHANCED SHADOWS	ظلال محسَّنة+
+ULTRA SHADOWS	ظلال فائقة
+OPTIMIZED DISTANCE	مسافة محسّنة
+ORIGINAL DISTANCE	مسافة أصلية
+2× DISTANCE	مسافة 2×
+3× DISTANCE	مسافة 3×
+%u × %u  →  %u × %u\n%@ · NEXT GAME LAUNCH	%u × %u  →  %u × %u\n%@ · عند التشغيل القادم
+FSR ON	FSR شغّال
+FSR OFF	FSR مطفي
+NATIVE ASPECT	نسبة أصلية
+NATIVE PIXELS	بكسلات أصلية
+# ---------- HUD and input ----------
+CPU / THREAD GRAPH	رسم المعالج / الخيوط
+Compact device-core and game-thread activity. Updates once per second; included in long captures while enabled.	نشاط أنوية الجهاز وخيوط اللعبة بشكل مختصر. يتحدث كل ثانية؛ ينحفظ ضمن التسجيلات الطويلة إذا مفعّل.
+FRAME COUNTER	عدّاد الفريمات
+Unique game frames in the top-right corner.	عدد فريمات اللعبة بالزاوية العليا اليمنى.
+FRAME-TIME GRAPH	رسم زمن الإطار
+Frame delivery against the 33.3 ms target. Double-tap for a short detailed profile. Hold to mark a lag spike or stop and save a long capture.	توقيت الإطارات مقارنة بهدف 33.3 ms. اضغط مرتين لتسجيل مفصّل قصير. اضغط مطوّل لتعليم تقطيع أو إيقاف وحفظ تسجيل طويل.
+TOUCH CONTROLS	أزرار اللمس
+Physical controllers continue to work when the overlay is hidden.	يد التحكم تبقى تشتغل حتى لو الأزرار مخفية.
+A connected controller can move focus through this launcher. Use the D-pad or left stick to navigate and A to select.	تكدر تتنقل بهذه الواجهة بيد التحكم. استخدم الأسهم أو العصا اليسرى للتنقل وزر A للاختيار.
+# ---------- system ----------
+VERIFY GAME FILES	تحقق من ملفات اللعبة
+RESTART CORE PROBE	إعادة تشغيل فحص النواة
+DOWNLOAD LATEST LOG CAPTURE	تنزيل آخر سجل
+EXPORT SAVES TO FILES	تصدير الحفظ إلى الملفات
+IMPORT SAVES FROM FILES	استيراد الحفظ من الملفات
+SKIP INTRO VIDEOS	تخطي مقاطع البداية
+Skip opening credits and Rockstar logos at the next launch. Game loading still completes normally.	تخطي مقدمة اللعبة وشعارات Rockstar بالتشغيل القادم. تحميل اللعبة يكمل بشكل طبيعي.
+Optimized for normal play. Development logging and probes stay off. Optional graphs and performance captures are available in the launcher.	مهيأ للعب العادي. سجلات وفحوصات المطورين مطفية. الرسوم البيانية وتسجيلات الأداء الاختيارية موجودة بالواجهة.
+LONG PERFORMANCE CAPTURE	تسجيل أداء طويل
+Off each time the app opens. Enable before Play for up to 5 minutes of timing, without development probes. Turn on the frame-time graph to mark a spike or stop and save; capture also saves when the app goes into the background.	ينطفي كل ما تفتح التطبيق. فعّله قبل اللعب لتسجيل لحد 5 دقائق. شغّل رسم زمن الإطار حتى تعلّم تقطيع أو توقف وتحفظ؛ التسجيل ينحفظ هم إذا طلعت من التطبيق.
+SAVE TRANSFER	نقل الحفظ
+Export a dated backup to Files → On My iPhone/iPad → Theft4 → Save Exports. Import a Theft4 save-export folder only while the game is closed; current saves are backed up first.	صدّر نسخة احتياطية مؤرّخة إلى الملفات ← على الـ iPhone/iPad ← Theft4 ← Save Exports. استورد مجلد حفظ Theft4 بس واللعبة مسكّرة؛ الحفظ الحالي ينسخ احتياطياً أولاً.
+On first launch, %@ creates Files → On My iPhone/iPad → %@ → game. Copy the contents of the prepared game folder into game, then verify.	بأول تشغيل، %@ يسوي مجلد: الملفات ← على الـ iPhone/iPad ← %@ ← game. انسخ محتويات مجلد اللعبة المجهّز داخل game، وبعدين سوّ تحقق.
+ASTC TEXTURE COMPATIBILITY	توافق خامات ASTC
+DELETE PREPARED TEXTURE CACHE	حذف ذاكرة الخامات المجهّزة
+Free the storage used by prepared textures. Confirmation required. Your game files and saves are kept. Devices that need ASTC must prepare textures again before Play.	يفضّي المساحة اللي تاخذها الخامات المجهّزة. يحتاج تأكيد. ملفات اللعبة والحفظ تبقى. الأجهزة اللي تحتاج ASTC لازم تجهّز الخامات مرة ثانية قبل اللعب.
+# ---------- mods ----------
+Developer	المطوّر
+%@\nThank you for the custom time cycle!	%@\nشكراً على دورة الوقت المخصصة!
+Developer credit coming soon.	اسم المطوّر قريباً.
+CUSTOM TIME CYCLE	دورة وقت مخصصة
+Use the bundled time-cycle replacement for lighting, sky, fog and weather appearance. Off uses your original game file.	يستخدم ملف دورة وقت بديل للإضاءة والسماء والضباب والطقس. الإيقاف يستخدم ملف لعبتك الأصلي.
+EXAMPLE SCREENSHOT	صورة مثال
+Actual appearance varies with the time of day, weather and your graphics settings. This mod changes atmosphere settings; it does not replace textures.	الشكل الفعلي يختلف حسب وقت اليوم والطقس وإعدادات الرسوميات. هذا المود يغيّر الأجواء؛ ما يبدّل الخامات.
+MOD DEVELOPER	مطوّر المود
+NATIVE ASPECT RATIO	نسبة العرض الأصلية
+Expand the game view to your screen: more scenery above and below on iPad, or at the sides on wider iPhones. Preserves proportions without cropping or stretching.	يوسّع عرض اللعبة على شاشتك: مناظر أكثر فوك وجوه بالـ iPad، أو عالجوانب بالآيفونات العريضة. يحافظ على النِّسب بدون قص أو مط.
+Camera projection and visibility expand with the viewport. HUD and phone keep their proportions and respect screen safe areas. Extra scenery and pixels can increase rendering cost. Off restores original 16:9 framing.	الكاميرا ومدى الرؤية يتوسعون ويا الشاشة. الواجهة والموبايل يحافظون على نسبهم وعلى حواف الشاشة الآمنة. المناظر والبكسلات الإضافية ممكن تزيد الحمل. الإيقاف يرجّع إطار 16:9 الأصلي.
+The view follows the window shape when you press Play. If you rotate or resize afterward, it keeps that shape; reopen to fill the new window. Videos and fixed artwork keep their original proportions.	العرض ياخذ شكل النافذة لحظة ما تضغط لعب. إذا دوّرت أو غيّرت الحجم بعدين يبقى على نفس الشكل؛ افتح من جديد حتى يملأ النافذة الجديدة. الفيديوهات والصور الثابتة تبقى بنسبها الأصلية.
+GOD MODE	وضع الخلود
+Protect your player from damage and death, including bullets, explosions, fire, collisions and drowning. Other characters remain vulnerable.	يحمي شخصيتك من الضرر والموت، يشمل الرصاص والانفجارات والنار والاصطدامات والغرق. باقي الشخصيات تتأذى عادي.
+UNLIMITED AMMO	ذخيرة لا نهائية
+Keep reserve ammunition for weapons you own. Magazines still empty, and you still reload normally. This does not grant weapons.	يبقي الذخيرة الاحتياطية للأسلحة اللي عندك. المخزن يخلص وتعبّي عادي. ما يعطيك أسلحة.
+Reserve ammo is replenished while enabled. Replenished ammo amounts can be included in your game save; turning the mod off restores normal ammo consumption.	الذخيرة الاحتياطية تتعبى طول ما هو مفعّل. كميات الذخيرة ممكن تنحفظ بحفظ لعبتك؛ إيقاف المود يرجّع استهلاك الذخيرة الطبيعي.
+Applies when you press Play in a fresh app session. To change it after playing, save, close Theft4 and reopen. Your original game files and saves are kept.	يتطبّق لما تضغط لعب بجلسة جديدة. حتى تغيّره بعد ما لعبت: احفظ، سكّر Theft4 وافتحه من جديد. ملفات لعبتك الأصلية وحفظك يبقون.
+LIGHTING PREVIEW	معاينة الإضاءة
+Appearance varies with weather and time of day.	الشكل يختلف حسب الطقس ووقت اليوم.
+Bundled lighting, sky, fog and weather replacement. Off uses the original game file.	بديل جاهز للإضاءة والسماء والضباب والطقس. الإيقاف يستخدم ملف اللعبة الأصلي.
+Fill your screen with extra scenery, without stretching or cropping.	املأ شاشتك بمناظر إضافية، بدون مط أو قص.
+HUD keeps its proportions. Extra scenery can cost performance. Videos keep their original shape; reopen after rotating or resizing.	الواجهة تحافظ على نسبها. المناظر الإضافية ممكن تأثر عالأداء. الفيديوهات تبقى بشكلها الأصلي؛ افتح من جديد بعد التدوير أو تغيير الحجم.
+No player damage or death. Other characters remain vulnerable.	لا ضرر ولا موت لشخصيتك. باقي الشخصيات تتأذى عادي.
+Unlimited reserve ammo. Magazines still empty and reload normally. No weapons granted.	ذخيرة احتياطية لا نهائية. المخزن يخلص وتعبّي عادي. ما يعطي أسلحة.
+Replenished ammo can be saved. Turning the mod off restores normal consumption.	الذخيرة المعبّاة ممكن تنحفظ. إيقاف المود يرجّع الاستهلاك الطبيعي.
+Choose before Play. Save and reopen the app to change mods after playing.	اختار قبل اللعب. احفظ وافتح التطبيق من جديد حتى تغيّر المودات بعد اللعب.
+Custom Time Cycle example: a bright Liberty City street with a clear blue sky.	مثال دورة الوقت المخصصة: شارع مضيء في ليبرتي سيتي بسماء زرقاء صافية.
+# ---------- setup / import ----------
+Game files detected. Ready to play.	تم العثور على ملفات اللعبة. جاهزة للعب.
+Game files detected. Checking the installed update is required.	تم العثور على ملفات اللعبة. لازم نتحقق من التحديث المثبّت.
+Transfer folder ready: Files → %@	مجلد النقل جاهز: الملفات ← %@
+ONE-TIME TEXTURE SETUP	تجهيز الخامات (مرة وحدة)
+PREPARE TEXTURES	تجهيز الخامات
+TEXTURE COMPATIBILITY	توافق الخامات
+SCAN TEXTURE SOURCES	فحص مصادر الخامات
+Game files and Title Update 8 verified. Ready to play.	تم التحقق من ملفات اللعبة والتحديث 8. جاهزة للعب.
+THEFT4  /  SETUP	THEFT4  /  الإعداد
+BACK TO LAUNCHER	رجوع للواجهة
+100% · ONE-TIME SETUP COMPLETE	100% · اكتمل الإعداد
+CREATING DIRECTORY	جاري إنشاء المجلد
+Preparing %@ for your game files…	جاري تجهيز %@ لملفات لعبتك…
+GAME FILES NOT FOUND	ملفات اللعبة غير موجودة
+QUIT APP & LOAD GAME FILES	اطلع من التطبيق وحمّل ملفات اللعبة
+No default.xex was found in:\n\n%@\n\nCopy the extracted game contents there, then check again.	ما لقينا default.xex داخل:\n\n%@\n\nانسخ محتويات اللعبة المفكوكة هناك، وبعدين افحص مرة ثانية.
+In Files, copy the contents of your legally obtained, extracted Xbox 360 GTA IV game into:\n\n%@\n\nThe folder must contain default.xex directly. Do not copy a raw ISO. When the transfer finishes, reopen %@.	من تطبيق الملفات، انسخ محتويات نسختك الأصلية المفكوكة من GTA IV للـ Xbox 360 إلى:\n\n%@\n\nلازم يكون default.xex داخل المجلد مباشرة. لا تنسخ ملف ISO خام. لما يخلص النقل، افتح %@ من جديد.
+CHECK AGAIN	افحص مرة ثانية
+CHECK FOR GAME FILES	ابحث عن ملفات اللعبة
+GAME FILES DETECTED	تم العثور على ملفات اللعبة
+The extracted base game was found. Check it before selecting a title update; this check reads the files and does not change them.	لقينا اللعبة الأساسية. افحصها قبل ما تختار التحديث؛ الفحص يقرأ الملفات بس وما يغيّرها.
+CHECK GAME FILES	افحص ملفات اللعبة
+SELECT TITLE UPDATE	اختار ملف التحديث
+Your base game is verified. Select the matching GTA IV Xbox 360 title-update file from Files. Theft4 will validate it, extract it, and install it automatically.	تم التحقق من اللعبة الأساسية. اختار ملف التحديث المطابق لـ GTA IV Xbox 360 من الملفات. Theft4 راح يتحقق منه ويفكّه ويثبّته تلقائياً.
+Pausing after the current texture. Completed textures are saved.	راح يتوقف بعد الخامة الحالية. الخامات المكتملة محفوظة.
+FINDING STATIC TEXTURES	جاري البحث عن الخامات
+Reading game archives. This may take a few minutes. Keep Theft4 open; you can pause at any time.	جاري قراءة أرشيفات اللعبة. ممكن ياخذ كم دقيقة. خلي Theft4 مفتوح؛ تكدر توقف بأي وقت.
+STEP 1 OF 2 · CHECKING GAME FILES	الخطوة 1 من 2 · فحص ملفات اللعبة
+%@ of %@ %@	%@ من %@ %@
+source files	ملف مصدر
+Estimating time remaining…	جاري حساب الوقت المتبقي…
+%ld h %ld min	%ld س %ld د
+%ld min	%ld د
+About %@ left %@ (estimate).	باقي تقريباً %@ %@ (تقدير).
+to check files	لفحص الملفات
+to finish preparation	لإكمال التجهيز
+STEP %d OF 2 · %.0f%% %@	الخطوة %d من 2 · %.0f%% %@
+FILES CHECKED	تم فحص الملفات
+TEXTURES READY	الخامات جاهزة
+PREPARING COMPATIBLE TEXTURES	جاري تجهيز الخامات المتوافقة
+TEXTURES PREPARED	تم تجهيز الخامات
+OPEN MAIN SCREEN	افتح الشاشة الرئيسية
+TEXTURE PREPARATION STOPPED	توقف تجهيز الخامات
+Completed textures are saved. Resume to continue.	الخامات المكتملة محفوظة. اضغط استئناف حتى تكمل.
+RESUME PREPARATION	استئناف التجهيز
+SCANNING TEXTURE SOURCES	جاري فحص مصادر الخامات
+Checking file names in your game folder…	جاري فحص أسماء الملفات بمجلد اللعبة…
+READY FOR ASTC TEST	جاهز لتجربة ASTC
+TEXTURE SOURCES FOUND	تم العثور على مصادر الخامات
+TEXTURE SCAN UNAVAILABLE	فحص الخامات غير متاح
+The source list could not be saved. Your game files were not changed.	ما گدرنا نحفظ قائمة المصادر. ملفات لعبتك ما تغيرت.
+CHECKING GAME FILES	جاري فحص ملفات اللعبة
+Checking the copied game files and whether Title Update 8 is already installed…	جاري فحص ملفات اللعبة المنسوخة وإذا التحديث 8 مثبّت…
+GAME FILES NOT READY	ملفات اللعبة غير جاهزة
+The extracted base game could not be verified.	ما گدرنا نتحقق من اللعبة الأساسية.
+Copy the extracted base game into Theft4, then select its title update.	انسخ اللعبة الأساسية المفكوكة إلى Theft4، وبعدين اختار ملف التحديث.
+TITLE UPDATE NOT INSTALLED	التحديث غير مثبّت
+No title-update file was selected.	ما اخترت ملف تحديث.
+CHOOSE TITLE UPDATE	اختار ملف التحديث
+INSTALLING TITLE UPDATE	جاري تثبيت التحديث
+Validating and extracting the selected Xbox 360 update…	جاري التحقق من تحديث Xbox 360 المختار وفكّه…
+Could not prepare title-update storage.	ما گدرنا نجهّز مكان التحديث.
+Could not import the selected file.	ما گدرنا نستورد الملف المختار.
+Title Update 8 installed. Ready to play.	تم تثبيت التحديث 8. جاهزة للعب.
+READY TO PLAY	جاهزة للعب
+Theft4 validated and installed the matching title update.	Theft4 تحقق من التحديث المطابق وثبّته.
+The selected file is not a supported title update.	الملف المختار مو تحديث مدعوم.
+CHOOSE ANOTHER FILE	اختار ملف ثاني
+# ---------- saves ----------
+CLOSE THE GAME FIRST	سكّر اللعبة أولاً
+Quit and reopen Theft4 before transferring saves.	اطلع وافتح Theft4 من جديد قبل نقل الحفظ.
+SAVE EXPORT FAILED	فشل تصدير الحفظ
+The Files folder is unavailable.	مجلد الملفات غير متاح.
+SAVES EXPORTED	تم تصدير الحفظ
+Open Files → On My iPhone/iPad → Theft4 → Save Exports → %@. Copy this entire folder to your backup location.	افتح الملفات ← على الـ iPhone/iPad ← Theft4 ← Save Exports ← %@. انسخ هذا المجلد كامل لمكان النسخ الاحتياطي.
+Could not copy the save data.	ما گدرنا ننسخ بيانات الحفظ.
+INVALID SAVE EXPORT	ملف حفظ غير صالح
+Choose a Theft4-Saves folder.	اختار مجلد Theft4-Saves.
+IMPORT SAVES?	استيراد الحفظ؟
+This will replace this app's %@ with the selected export. Existing data will be backed up to Files → Theft4 → Save Exports first. Keep the game closed during import.	هذا راح يبدّل %@ مال التطبيق بالنسخة المختارة. البيانات الحالية تنسخ احتياطياً أولاً إلى الملفات ← Theft4 ← Save Exports. خلي اللعبة مسكّرة أثناء الاستيراد.
+saved games and profile data	الحفظ وبيانات الملف الشخصي
+saved games	الحفظ
+profile data	بيانات الملف الشخصي
+Save data is ready for the next game launch. Previous data was backed up as %@ in Files → Theft4 → Save Exports.	الحفظ جاهز للتشغيل القادم. البيانات السابقة انحفظت احتياطياً باسم %@ في الملفات ← Theft4 ← Save Exports.
+Save data is ready for the next game launch.	الحفظ جاهز للتشغيل القادم.
+The save data could not be imported.	ما گدرنا نستورد الحفظ.
+SAVES IMPORTED	تم استيراد الحفظ
+SAVE IMPORT FAILED	فشل استيراد الحفظ
+Launch the game once in this app before importing saves.	شغّل اللعبة مرة وحدة بهذا التطبيق قبل استيراد الحفظ.
+No saves or GTA IV profile data exist yet.	ماكو حفظ أو بيانات ملف شخصي لـ GTA IV لحد الآن.
+Choose a Theft4-Saves export folder for GTA IV.	اختار مجلد تصدير Theft4-Saves مال GTA IV.
+The selected folder has no valid Theft4 save manifest.	المجلد المختار ما بيه ملف حفظ Theft4 صالح.
+The selected save export is empty.	نسخة الحفظ المختارة فارغة.
+# ---------- texture cache / logs ----------
+Texture cache is in use	ذاكرة الخامات قيد الاستخدام
+Pause texture preparation, or close and reopen Theft4 after gameplay, before deleting the cache.	وقّف تجهيز الخامات، أو سكّر وافتح Theft4 بعد اللعب، قبل حذف الذاكرة.
+Delete prepared texture cache?	حذف ذاكرة الخامات المجهّزة؟
+Cancel	إلغاء
+Delete Cache	حذف الذاكرة
+Texture cache deleted	تم حذف ذاكرة الخامات
+Could not delete texture cache	ما گدرنا نحذف ذاكرة الخامات
+Game files and saves are kept. Devices that need ASTC will prepare textures again before the next Play.	ملفات اللعبة والحفظ باقية. الأجهزة اللي تحتاج ASTC راح تجهّز الخامات مرة ثانية قبل اللعب القادم.
+LOG EXPORT FAILED	فشل تصدير السجل
+The diagnostic bundle could not be written.	ما گدرنا نكتب ملف التشخيص.
+Core active	النواة شغّالة
+Core paused	النواة متوقفة مؤقتاً
+Core stopped	النواة متوقفة
+No core session is active.	ماكو جلسة نواة شغّالة.
+# ---------- in-game menu ----------
+GAME MENU	قائمة اللعبة
+Returning to the main menu ends this game session and closes Theft4. Reopen the app to change any graphics setting before a fresh launch. Save your progress first.	الرجوع للقائمة الرئيسية ينهي الجلسة ويسكّر Theft4. افتح التطبيق من جديد حتى تغيّر أي إعداد رسوميات. احفظ تقدمك أولاً.
+Hide On-Screen Controls	إخفاء أزرار الشاشة
+Show On-Screen Controls	إظهار أزرار الشاشة
+Quit Game · Reopen to Main Menu	الخروج من اللعبة · افتح للقائمة الرئيسية
+Resume Game	استئناف اللعب
+Recording. Choose an action.	جاري التسجيل. اختار إجراء.
+Enable Long Performance Capture before Play to record the next run.	فعّل تسجيل الأداء الطويل قبل اللعب حتى تسجّل التشغيل القادم.
+Mark lag spike	تعليم تقطيع
+Stop and save capture	إيقاف وحفظ التسجيل
+CAPTURE SAVE FAILED	فشل حفظ التسجيل
+Custom Time Cycle is missing. Turn it off in Mods to use the original.	ملف دورة الوقت المخصصة ناقص. أوقفه من المودات حتى تستخدم الأصلي.
+# ---------- tabs ----------
+PLAY	لعب
+GRAPHICS	الرسوميات
+INTERFACE	الواجهة
+SYSTEM	النظام
+MODS	المودات
