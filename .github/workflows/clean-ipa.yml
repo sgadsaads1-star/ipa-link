@@ -56,7 +56,7 @@ jobs:
           out = os.environ['OUT']; names = [n.strip() for n in os.environ['REMOVE'].split(',') if n.strip()]
           z = zipfile.ZipFile(out)
           assert z.testzip() is None, 'corrupt zip'
-          left = [n for n in z.namelist() if os.path.basename(n) in names]
+          left = [n for n in z.namelist() if os.path.basename(n) in names or any('/' + m + '/' in n for m in names)]
           assert not left, f'still present: {left}'
           print('clean ok', len(z.namelist()), 'files')
           PY

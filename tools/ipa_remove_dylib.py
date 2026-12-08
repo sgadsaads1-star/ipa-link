@@ -1,7 +1,8 @@
 """Remove injected dylibs (e.g. other stores' welcome popups) from an IPA.
 
 Usage: python3 -I ipa_remove_dylib.py in.ipa out.ipa NAME[,NAME...]
-NAME is the dylib file name, e.g. IPAOMTKWelcome.dylib. For every Mach-O slice
+NAME is the dylib file name, e.g. IPAOMTKWelcome.dylib, or a framework folder
+name, e.g. NotifyCore.framework (its load command and whole folder are removed). For every Mach-O slice
 of the main executable the matching LC_LOAD_DYLIB / LC_LOAD_WEAK_DYLIB command
 is removed, then the dylib file itself is dropped from the bundle. The IPA is
 re-signed at install time, so the old signature is not kept valid here.
@@ -37,7 +38,8 @@ def strip_slice(buf, off, names):
         if cmd in LOAD_CMDS:
             name_off = struct.unpack_from('<I', data, 8)[0]
             path = data[name_off:].split(b'\0', 1)[0].decode('utf-8', 'replace')
-            if os.path.basename(path) in names:
+            if os.path.basename(path) in names or any(
+                    '/' + n + '/' in path for n in names if n.endswith('.framework')):
                 removed.append(path)
                 continue
         keep.append((cmd, data))
@@ -82,7 +84,12 @@ def main(src, dst, names):
         exe = os.path.join(app, info['CFBundleExecutable'])
         removed = strip_binary(exe, names)
         deleted = []
-        for root, _, files in os.walk(app):
+        for root, dirs, files in os.walk(app):
+            for sub in list(dirs):
+                if sub in names and sub.endswith('.framework'):
+                    shutil.rmtree(os.path.join(root, sub))
+                    dirs.remove(sub)
+                    deleted.append(os.path.relpath(os.path.join(root, sub), d))
             for f in files:
                 if f in names:
                     os.remove(os.path.join(root, f))
