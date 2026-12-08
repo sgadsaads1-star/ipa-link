@@ -254,28 +254,32 @@ static void hk_invalidate(id self, SEL c) {
 }
 
 
-// --- IPA Strong launcher background ------------------------------------
-// An image (launcher-bg.jpg in the app bundle) laid over the menu video / drawn
-// city, under the launcher's own left-side shade and menu.
+// --- IPA Strong channel mark ---------------------------------------------
+// launcher-mark.png (@3x) from the app bundle, semi-transparent in the lower-right
+// corner, over the menu video / drawn city but under the launcher's menu.
 static IMP o_launchLoad;
+struct rect { double x, y, w, h; };
+struct size { double w, h; };
 static void hk_launchLoad(id self, SEL c) {
     CALL(o_launchLoad, void, id, SEL)(self, c);
     Class B = objc_getClass("NSBundle"), I = objc_getClass("UIImage"), IV = objc_getClass("UIImageView");
     if (!B || !I || !IV) return;
     id bundle = M(id, Class, SEL)(B, sel_registerName("mainBundle"));
-    id path = M(id, id, SEL, id, id)(bundle, sel_registerName("pathForResource:ofType:"), ns("launcher-bg"), ns("jpg"));
+    id path = M(id, id, SEL, id, id)(bundle, sel_registerName("pathForResource:ofType:"), ns("launcher-mark"), ns("png"));
     if (!path) return;
     id img = M(id, Class, SEL, id)(I, sel_registerName("imageWithContentsOfFile:"), path);
     if (!img) return;
+    struct size px = M(struct size, id, SEL)(img, sel_registerName("size"));
+    double w = px.w / 3, h = px.h / 3;
     id view = M(id, id, SEL)(self, sel_registerName("view"));
+    struct rect b = M(struct rect, id, SEL)(view, sel_registerName("bounds"));
     id iv = M(id, id, SEL, id)(M(id, Class, SEL)(IV, sel_registerName("alloc")), sel_registerName("initWithImage:"), img);
-    struct { double x, y, w, h; } b = M(__typeof__(b), id, SEL)(view, sel_registerName("bounds"));
-    M(void, id, SEL, __typeof__(b))(iv, sel_registerName("setFrame:"), b);
-    M(void, id, SEL, unsigned long)(iv, sel_registerName("setAutoresizingMask:"), 18);   // flexible width + height
-    M(void, id, SEL, long)(iv, sel_registerName("setContentMode:"), 2);                  // aspect fill
-    M(void, id, SEL, bool)(iv, sel_registerName("setClipsToBounds:"), true);
+    struct rect f = { b.w - w - 44, b.h - h - 52, w, h };
+    M(void, id, SEL, struct rect)(iv, sel_registerName("setFrame:"), f);
+    M(void, id, SEL, unsigned long)(iv, sel_registerName("setAutoresizingMask:"), 1 | 8);   // stays in the corner
+    M(void, id, SEL, long)(iv, sel_registerName("setContentMode:"), 1);                  // aspect fit
+    M(void, id, SEL, double)(iv, sel_registerName("setAlpha:"), 0.55);
     M(void, id, SEL, bool)(iv, sel_registerName("setUserInteractionEnabled:"), false);
-    // above the topmost background view (menu video or city), below the shade and menu
     id subs = M(id, id, SEL)(view, sel_registerName("subviews"));
     unsigned long n = M(unsigned long, id, SEL)(subs, sel_registerName("count"));
     id anchor = 0;
@@ -286,7 +290,7 @@ static void hk_launchLoad(id self, SEL c) {
             if (!strncmp_(p, "MenuVideoView", 13) || !strncmp_(p, "LauncherCity", 12)) { anchor = v; break; }
     }
     if (anchor) M(void, id, SEL, id, id)(view, sel_registerName("insertSubview:aboveSubview:"), iv, anchor);
-    else M(void, id, SEL, id, long)(view, sel_registerName("insertSubview:atIndex:"), iv, 0);
+    else M(void, id, SEL, id)(view, sel_registerName("addSubview:"), iv);
 }
 
 static void hook(Class cls, const char *sel, IMP repl, IMP *orig) {

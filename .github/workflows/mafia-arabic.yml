@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
-      OUT: MafiaII-Arabic-v5.ipa
+      OUT: MafiaII-Arabic-v6.ipa
     steps:
       - uses: actions/checkout@v4
       - run: pip install capstone
@@ -27,7 +27,7 @@ jobs:
           python3 ../tools/mafia-ar/patch_main.py Payload/MafiaII.app/MafiaII
           mkdir -p Payload/MafiaII.app/Frameworks
           cp ../tools/mafia-ar/MafiaII-AR.dylib Payload/MafiaII.app/Frameworks/
-          cp ../tools/mafia-ar/launcher-bg.jpg Payload/MafiaII.app/
+          cp ../tools/mafia-ar/launcher-mark.png Payload/MafiaII.app/
           zip -qr -X "../$OUT" Payload
           cd .. && python3 -c "import zipfile;z=zipfile.ZipFile('$OUT');assert z.testzip() is None;assert 'Payload/MafiaII.app/Frameworks/MafiaII-AR.dylib' in z.namelist();print('ok')"
           ls -l "$OUT"; sha256sum "$OUT"
