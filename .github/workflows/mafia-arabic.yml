@@ -1,0 +1,34 @@
+name: Mafia II — Arabic UI build
+# Builds the Arabic Mafia II IPA from the clean asset on the Mafia release
+# (patch_main.py + MafiaII-AR.dylib) and replaces MafiaII-Arabic.ipa on the "mafia" release.
+on:
+  push:
+    paths: ['tools/mafia-ar/**', '.github/workflows/mafia-arabic.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      OUT: MafiaII-Arabic.ipa
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install capstone
+      - name: Download clean IPA
+        run: gh release download Mafia --pattern mafia-ii-clean.ipa --output in.ipa && ls -l in.ipa
+      - name: Patch
+        run: |
+          mkdir w && cd w && unzip -q ../in.ipa
+          python3 -I ../tools/mafia-ar/patch_main.py Payload/MafiaII.app/MafiaII
+          mkdir -p Payload/MafiaII.app/Frameworks
+          cp ../tools/mafia-ar/MafiaII-AR.dylib Payload/MafiaII.app/Frameworks/
+          zip -qr -X "../$OUT" Payload
+          cd .. && python3 -c "import zipfile;z=zipfile.ZipFile('$OUT');assert z.testzip() is None;assert 'Payload/MafiaII.app/Frameworks/MafiaII-AR.dylib' in z.namelist();print('ok')"
+          ls -l "$OUT"; sha256sum "$OUT"
+      - name: Replace on the mafia release
+        run: gh release upload mafia "$OUT" --clobber
