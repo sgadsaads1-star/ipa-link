@@ -1,6 +1,8 @@
 name: Mafia II — Arabic UI build
-# Builds the Arabic Mafia II IPA from the clean asset on the Mafia release
-# (patch_main.py + MafiaII-AR.dylib) and uploads it to the "mafia" release under the name in OUT.
+# Builds the Arabic Mafia II IPA from the clean asset on the Mafia release:
+#   - patch_main.py + MafiaII-AR.dylib (translation + background download + corner mark)
+#   - a baked LaunchScreen credit (IPA Strong) that survives even if the dylib is removed
+# and uploads it to the "mafia" release under the name in OUT.
 on:
   push:
     paths: ['tools/mafia-ar/**', '.github/workflows/mafia-arabic.yml']
@@ -11,25 +13,38 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: macos-15
+    timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
-      OUT: MafiaII-Arabic-v7.ipa
+      OUT: MafiaII-Arabic-v8.ipa
     steps:
       - uses: actions/checkout@v4
-      - run: pip install capstone
+      - name: Python + capstone
+        run: python3 -m venv venv && venv/bin/pip install --quiet capstone
       - name: Download clean IPA
         run: gh release download Mafia --pattern mafia-ii-clean.ipa --output in.ipa && ls -l in.ipa
       - name: Patch
         run: |
+          set -e
           mkdir w && cd w && unzip -q ../in.ipa
-          python3 ../tools/mafia-ar/patch_main.py Payload/MafiaII.app/MafiaII
-          mkdir -p Payload/MafiaII.app/Frameworks
-          cp ../tools/mafia-ar/MafiaII-AR.dylib Payload/MafiaII.app/Frameworks/
-          cp ../tools/mafia-ar/launcher-mark.png Payload/MafiaII.app/
+          A=Payload/MafiaII.app
+          # translation + background download + corner channel mark
+          ../venv/bin/python ../tools/mafia-ar/patch_main.py "$A/MafiaII"
+          mkdir -p "$A/Frameworks"
+          cp ../tools/mafia-ar/MafiaII-AR.dylib "$A/Frameworks/"
+          cp ../tools/mafia-ar/launcher-mark.png "$A/"
+          # baked launch-screen credit (survives dylib removal)
+          cp ../tools/mafia-ar/launch/LaunchCredit.png "$A/"
+          ibtool --errors --warnings --notices --module MafiaII \
+            --target-device iphone --target-device ipad --minimum-deployment-target 13.0 \
+            --output-format human-readable-text \
+            --compile "$A/LaunchScreen.storyboardc" ../tools/mafia-ar/launch/LaunchScreen.storyboard
+          plutil -remove UILaunchScreen "$A/Info.plist" 2>/dev/null || true
+          plutil -replace UILaunchStoryboardName -string LaunchScreen "$A/Info.plist" 2>/dev/null \
+            || plutil -insert UILaunchStoryboardName -string LaunchScreen "$A/Info.plist"
           zip -qr -X "../$OUT" Payload
-          cd .. && python3 -c "import zipfile;z=zipfile.ZipFile('$OUT');assert z.testzip() is None;assert 'Payload/MafiaII.app/Frameworks/MafiaII-AR.dylib' in z.namelist();print('ok')"
-          ls -l "$OUT"; sha256sum "$OUT"
+          cd .. && python3 -c "import zipfile;z=zipfile.ZipFile('$OUT');n=z.namelist();assert z.testzip() is None;assert 'Payload/MafiaII.app/Frameworks/MafiaII-AR.dylib' in n;assert 'Payload/MafiaII.app/LaunchCredit.png' in n;assert any(x.startswith('Payload/MafiaII.app/LaunchScreen.storyboardc') for x in n);print('ok')"
+          ls -l "$OUT"; shasum -a 256 "$OUT"
       - name: Replace on the mafia release
         run: gh release upload mafia "$OUT" --clobber
